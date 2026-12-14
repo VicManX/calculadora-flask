@@ -16,8 +16,11 @@ def multiplicar(a: float, b: float) -> float:
     return a * b
 
 
-# PENDIENTE: implementar las demás operaciones con su prueba unitaria.
-# def dividir(a: float, b: float) -> float: ...  # definir qué ocurre si b == 0
+def dividir(a: float, b: float) -> float:
+    """Devuelve el cociente a / b; rechaza el divisor cero con un mensaje para el usuario."""
+    if b == 0:
+        raise ZeroDivisionError("No se puede dividir entre cero.")
+    return a / b
 
 
 # Operaciones que ofrece la interfaz web: nombre visible → función.
@@ -25,4 +28,5 @@ OPERACIONES = {
     "sumar": sumar,
     "restar": restar,
     "multiplicar": multiplicar,
+    "dividir": dividir,
 }
