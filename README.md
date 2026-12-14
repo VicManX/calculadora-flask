@@ -12,6 +12,7 @@ Aplicación web básica de calculadora en Python con Flask, con pruebas unitaria
 │   ├── __init__.py        # create_app(): fábrica de la aplicación Flask
 │   ├── calculadora.py     # lógica de negocio (sin Flask), lo que se prueba unitariamente
 │   ├── rutas.py           # capa web: formulario y validación de la entrada
+│   ├── static/estilos.css # estilos básicos de la página
 │   └── templates/index.html
 ├── tests/
 │   ├── test_calculadora.py  # pruebas unitarias documentadas (objetivo, principio, procedimiento)
