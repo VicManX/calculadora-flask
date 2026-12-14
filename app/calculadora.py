@@ -6,8 +6,12 @@ def sumar(a: float, b: float) -> float:
     return a + b
 
 
+def restar(a: float, b: float) -> float:
+    """Devuelve la diferencia a - b."""
+    return a - b
+
+
 # PENDIENTE: implementar las demás operaciones con su prueba unitaria.
-# def restar(a: float, b: float) -> float: ...
 # def multiplicar(a: float, b: float) -> float: ...
 # def dividir(a: float, b: float) -> float: ...  # definir qué ocurre si b == 0
 
@@ -15,4 +19,5 @@ def sumar(a: float, b: float) -> float:
 # Operaciones que ofrece la interfaz web: nombre visible → función.
 OPERACIONES = {
     "sumar": sumar,
+    "restar": restar,
 }

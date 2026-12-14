@@ -3,7 +3,7 @@
 Cada prueba documenta su objetivo, el principio aplicado y el procedimiento
 (organizar, actuar, comprobar), como pide el criterio 8.1 de la rúbrica.
 """
-from app.calculadora import sumar
+from app.calculadora import restar, sumar
 
 
 def test_suma_de_dos_enteros():
@@ -13,6 +13,15 @@ def test_suma_de_dos_enteros():
     Procedimiento: se llama a sumar(2, 3) y se compara con el valor conocido 5.
     """
     assert sumar(2, 3) == 5
+
+
+def test_resta_con_resultado_negativo():
+    """Objetivo: validar la resta cuando el sustraendo es mayor que el minuendo.
+
+    Principio: valor límite (el resultado cruza el cero y pasa a negativo).
+    Procedimiento: se llama a restar(3, 5) y se compara con el valor conocido -2.
+    """
+    assert restar(3, 5) == -2
 
 
 # PENDIENTE: una prueba por cada operación nueva y por cada caso límite
