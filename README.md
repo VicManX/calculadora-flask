@@ -2,7 +2,7 @@
 
 Aplicación web básica de calculadora en Python con Flask, con pruebas unitarias en pytest y contenedor Docker. Se desarrolla como evaluación final del curso Construcción de Software (Universidad Continental).
 
-> **Estado:** esqueleto inicial. Solo está implementada la suma, con su prueba documentada; las demás operaciones y sus casos límite están marcados como `PENDIENTE` en el código.
+> **Estado:** versión completa. Suma, resta, multiplicación y división; al dividir entre cero, y ante una entrada no numérica, la página muestra un mensaje de error en lugar de fallar.
 
 ## Estructura
 
@@ -15,7 +15,7 @@ Aplicación web básica de calculadora en Python con Flask, con pruebas unitaria
 │   └── templates/index.html
 ├── tests/
 │   ├── test_calculadora.py  # pruebas unitarias documentadas (objetivo, principio, procedimiento)
-│   └── test_rutas.py        # prueba de la capa web con el cliente de pruebas de Flask
+│   └── test_rutas.py        # pruebas del formulario con el cliente de pruebas de Flask
 ├── Dockerfile
 ├── requirements.txt       # dependencias de ejecución
 ├── requirements-dev.txt   # + pytest y pytest-cov
@@ -52,10 +52,18 @@ git checkout -b feature/<nombre>
 git checkout develop && git merge feature/<nombre>
 ```
 
-## Verificación del esqueleto
+## Verificación
 
-Verificado el 2026-12-13 en WSL2 (Ubuntu 22.04) con Python 3.11.5, Flask 3.1.3, pytest 9.2.0, pytest-cov 7.1.0 y gunicorn 27.0.1:
+Verificado el 2026-12-14 en WSL2 (Ubuntu 22.04) con Python 3.11.5, Flask 3.1.3, pytest 9.2.0, pytest-cov 7.1.0 y gunicorn 27.0.1:
 
-- `pytest --cov=app`: 2 pruebas superadas, cobertura total 92 % (líneas 19–20 de `rutas.py`, la rama de error, sin cubrir).
-- `gunicorn "app:create_app()"`: el formulario devuelve «Resultado: 5.0» para 2 + 3 y el mensaje de error para una entrada no numérica.
-- **No verificado aún:** la construcción de la imagen Docker.
+- `pytest --cov=app`: 9 pruebas superadas (5 de la lógica y 4 del formulario), cobertura total 100 %.
+- `docker build -t calculadora .` (Docker Engine 29.10.2): imagen `calculadora:latest` de 215 MB. Dentro del contenedor (`docker run -p 5000:5000 calculadora`) la aplicación se ejecuta con el usuario `appuser`, no como root, y responde así:
+
+| Entrada | Respuesta |
+| --- | --- |
+| 2 + 3 | Resultado: 5.0 |
+| 3 − 5 | Resultado: -2.0 |
+| −4 × 2.5 | Resultado: -10.0 |
+| 7 ÷ 2 | Resultado: 3.5 |
+| 10 ÷ 0 | No se puede dividir entre cero. |
+| «x» + 3 | Ingrese dos números válidos y una operación disponible. |

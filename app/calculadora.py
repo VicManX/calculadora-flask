@@ -6,13 +6,27 @@ def sumar(a: float, b: float) -> float:
     return a + b
 
 
-# PENDIENTE: implementar las demás operaciones con su prueba unitaria.
-# def restar(a: float, b: float) -> float: ...
-# def multiplicar(a: float, b: float) -> float: ...
-# def dividir(a: float, b: float) -> float: ...  # definir qué ocurre si b == 0
+def restar(a: float, b: float) -> float:
+    """Devuelve la diferencia a - b."""
+    return a - b
+
+
+def multiplicar(a: float, b: float) -> float:
+    """Devuelve el producto de a por b."""
+    return a * b
+
+
+def dividir(a: float, b: float) -> float:
+    """Devuelve el cociente a / b; rechaza el divisor cero con un mensaje para el usuario."""
+    if b == 0:
+        raise ZeroDivisionError("No se puede dividir entre cero.")
+    return a / b
 
 
 # Operaciones que ofrece la interfaz web: nombre visible → función.
 OPERACIONES = {
     "sumar": sumar,
+    "restar": restar,
+    "multiplicar": multiplicar,
+    "dividir": dividir,
 }
