@@ -3,7 +3,7 @@
 Cada prueba documenta su objetivo, el principio aplicado y el procedimiento
 (organizar, actuar, comprobar), como pide el criterio 8.1 de la rúbrica.
 """
-from app.calculadora import restar, sumar
+from app.calculadora import multiplicar, restar, sumar
 
 
 def test_suma_de_dos_enteros():
@@ -22,6 +22,15 @@ def test_resta_con_resultado_negativo():
     Procedimiento: se llama a restar(3, 5) y se compara con el valor conocido -2.
     """
     assert restar(3, 5) == -2
+
+
+def test_multiplicacion_con_signos_distintos():
+    """Objetivo: validar el signo del producto de un negativo por un positivo.
+
+    Principio: partición de equivalencia (clase de operandos con signos distintos).
+    Procedimiento: se llama a multiplicar(-4, 2.5) y se compara con el valor conocido -10.
+    """
+    assert multiplicar(-4, 2.5) == -10
 
 
 # PENDIENTE: una prueba por cada operación nueva y por cada caso límite
