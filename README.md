@@ -58,4 +58,4 @@ Verificado el 2026-12-13 en WSL2 (Ubuntu 22.04) con Python 3.11.5, Flask 3.1.3, 
 
 - `pytest --cov=app`: 2 pruebas superadas, cobertura total 92 % (líneas 19–20 de `rutas.py`, la rama de error, sin cubrir).
 - `gunicorn "app:create_app()"`: el formulario devuelve «Resultado: 5.0» para 2 + 3 y el mensaje de error para una entrada no numérica.
-- **No verificado aún:** la construcción de la imagen Docker.
+- `docker build -t calculadora .` (Docker Engine 29.10.2): imagen `calculadora:latest` de 215 MB. Con `docker run -p 5000:5000 calculadora`, la página responde HTTP 200, el formulario devuelve «Resultado: 5.0» para 2 + 3 y el mensaje de error para una entrada no numérica; dentro del contenedor la aplicación se ejecuta con el usuario `appuser`, no como root.
