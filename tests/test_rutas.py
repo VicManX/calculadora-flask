@@ -11,3 +11,16 @@ def test_formulario_calcula_la_suma():
     respuesta = cliente.post("/", data={"a": "2", "b": "3", "operacion": "sumar"})
     assert respuesta.status_code == 200
     assert "Resultado: 5.0" in respuesta.get_data(as_text=True)
+
+
+def test_formulario_muestra_error_al_dividir_entre_cero():
+    """Objetivo: comprobar que la página informa el error en lugar de fallar.
+
+    Procedimiento: se envía a=10, b=0, operacion=dividir y se busca el mensaje en el HTML.
+    """
+    cliente = create_app().test_client()
+    respuesta = cliente.post("/", data={"a": "10", "b": "0", "operacion": "dividir"})
+    html = respuesta.get_data(as_text=True)
+    assert respuesta.status_code == 200
+    assert "No se puede dividir entre cero." in html
+    assert "Resultado:" not in html
