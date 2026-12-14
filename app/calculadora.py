@@ -11,8 +11,12 @@ def restar(a: float, b: float) -> float:
     return a - b
 
 
+def multiplicar(a: float, b: float) -> float:
+    """Devuelve el producto de a por b."""
+    return a * b
+
+
 # PENDIENTE: implementar las demás operaciones con su prueba unitaria.
-# def multiplicar(a: float, b: float) -> float: ...
 # def dividir(a: float, b: float) -> float: ...  # definir qué ocurre si b == 0
 
 
@@ -20,4 +24,5 @@ def restar(a: float, b: float) -> float:
 OPERACIONES = {
     "sumar": sumar,
     "restar": restar,
+    "multiplicar": multiplicar,
 }
