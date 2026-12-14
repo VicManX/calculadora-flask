@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Calculadora</title>
+</head>
+<body>
+  <h1>Calculadora</h1>
+  <form method="post">
+    <input name="a" type="text" placeholder="Primer número" required>
+    <select name="operacion">
+      {% for nombre in operaciones %}
+      <option value="{{ nombre }}">{{ nombre }}</option>
+      {% endfor %}
+    </select>
+    <input name="b" type="text" placeholder="Segundo número" required>
+    <button type="submit">Calcular</button>
+  </form>
+  {% if resultado is not none %}<p id="resultado">Resultado: {{ resultado }}</p>{% endif %}
+  {% if error %}<p id="error">{{ error }}</p>{% endif %}
+</body>
+</html>
