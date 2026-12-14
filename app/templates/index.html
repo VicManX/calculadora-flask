@@ -2,21 +2,25 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calculadora</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
 </head>
 <body>
-  <h1>Calculadora</h1>
-  <form method="post">
-    <input name="a" type="text" placeholder="Primer número" required>
-    <select name="operacion">
-      {% for nombre in operaciones %}
-      <option value="{{ nombre }}">{{ nombre }}</option>
-      {% endfor %}
-    </select>
-    <input name="b" type="text" placeholder="Segundo número" required>
-    <button type="submit">Calcular</button>
-  </form>
-  {% if resultado is not none %}<p id="resultado">Resultado: {{ resultado }}</p>{% endif %}
-  {% if error %}<p id="error">{{ error }}</p>{% endif %}
+  <main class="tarjeta">
+    <h1>Calculadora</h1>
+    <form method="post">
+      <input name="a" type="text" value="{{ request.form.get('a', '') }}" placeholder="Primer número" aria-label="Primer número" required>
+      <select name="operacion" aria-label="Operación">
+        {% for nombre in operaciones %}
+        <option value="{{ nombre }}"{% if request.form.get('operacion') == nombre %} selected{% endif %}>{{ nombre }}</option>
+        {% endfor %}
+      </select>
+      <input name="b" type="text" value="{{ request.form.get('b', '') }}" placeholder="Segundo número" aria-label="Segundo número" required>
+      <button type="submit">Calcular</button>
+    </form>
+    {% if resultado is not none %}<p id="resultado" class="mensaje">Resultado: {{ resultado }}</p>{% endif %}
+    {% if error %}<p id="error" class="mensaje">{{ error }}</p>{% endif %}
+  </main>
 </body>
 </html>
